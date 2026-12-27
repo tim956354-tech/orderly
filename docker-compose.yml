@@ -2,12 +2,17 @@ services:
   keys:
     image: node:24-bookworm-slim
     volumes: ["keys:/keys"]
-    command: ["node","-e","const f=require('fs'); for(const name of ['db','demo','store']) if(!f.existsSync('/keys/'+name)) f.writeFileSync('/keys/'+name,require('crypto').randomBytes(24).toString('hex'))"]
+    command:
+      [
+        "node",
+        "-e",
+        "const f=require('fs'); for(const name of ['db','demo','store']) if(!f.existsSync('/keys/'+name)) f.writeFileSync('/keys/'+name,require('crypto').randomBytes(24).toString('hex'))",
+      ]
   db:
     image: postgres:17
     depends_on:
-      keys: {condition: service_completed_successfully}
-    volumes: ["pg:/var/lib/postgresql/data","keys:/keys:ro"]
+      keys: { condition: service_completed_successfully }
+    volumes: ["pg:/var/lib/postgresql/data", "keys:/keys:ro"]
     environment:
       POSTGRES_PASSWORD_FILE: /keys/db
       POSTGRES_DB: orderly
@@ -21,7 +26,7 @@ services:
     ports: ["127.0.0.1:4413:4413"]
     volumes: ["keys:/keys:ro"]
     depends_on:
-      db: {condition: service_healthy}
+      db: { condition: service_healthy }
 
     environment:
       PORT: "4413"

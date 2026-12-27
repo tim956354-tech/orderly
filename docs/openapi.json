@@ -1,0 +1,566 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "orderly",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "GET /api/health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/config": {
+      "get": {
+        "summary": "GET /api/config",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/auth/{mode}": {
+      "post": {
+        "summary": "POST /api/auth/{mode}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "summary": "GET /api/me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "POST /api/logout",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/profile": {
+      "patch": {
+        "summary": "PATCH /api/profile",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/catalog": {
+      "get": {
+        "summary": "GET /api/catalog",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/sales": {
+      "get": {
+        "summary": "GET /api/sales",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /api/sales",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/sales/{id}": {
+      "patch": {
+        "summary": "PATCH /api/sales/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/metrics": {
+      "get": {
+        "summary": "GET /api/metrics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/invoices/{id}": {
+      "get": {
+        "summary": "GET /api/invoices/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/products": {
+      "post": {
+        "summary": "POST /api/products",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "patch": {
+        "summary": "PATCH /api/products/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/customers": {
+      "post": {
+        "summary": "POST /api/customers",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/customers/{id}": {
+      "patch": {
+        "summary": "PATCH /api/customers/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/categories": {
+      "post": {
+        "summary": "POST /api/categories",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/categories/{id}": {
+      "patch": {
+        "summary": "PATCH /api/categories/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/discounts": {
+      "post": {
+        "summary": "POST /api/discounts",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/discounts/{id}": {
+      "patch": {
+        "summary": "PATCH /api/discounts/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/store": {
+      "patch": {
+        "summary": "PATCH /api/store",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/staff": {
+      "get": {
+        "summary": "GET /api/staff",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /api/staff",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    },
+    "/api/staff/{id}": {
+      "patch": {
+        "summary": "PATCH /api/staff/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "4XX": {
+            "description": "Invalid input or insufficient access"
+          }
+        }
+      }
+    }
+  }
+}
