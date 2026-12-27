@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { db, demo, hash, password } from "./core.ts";
 if (!demo) throw Error("Local demo only");
 if (!(await db.store.count())) {

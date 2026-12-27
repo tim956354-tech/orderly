@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { db, hash, label, email, password, demo } from "./core.ts";
 if (demo || (await db.user.count()))
   throw Error("Requires empty staff directory and demo disabled");

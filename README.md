@@ -2,6 +2,10 @@
 
 A staff console for a small shop, covering sales, inventory and fulfillment.
 
+[**Open the live app →**](https://orderly-tim956354.netlify.app/)
+
+The live store requires a staff account. The owner creates staff accounts. When deploying a separate store, run the private owner bootstrap against an empty database before signing in. Keep credentials out of source control.
+
 [**Open the interactive demo →**](https://tim956354-tech.github.io/orderly/)
 
 The GitHub Pages edition runs in your browser using sample data and IndexedDB. Changes stay on this device. Use Reset to start over. Try placing an order and downloading its invoice. The demo does not create live employee accounts.
@@ -72,3 +76,9 @@ This console assumes one store and currency. Store staff can access customer dat
 ## Roadmap
 
 Add keyset pagination, tax rules and additional currencies.
+
+## Netlify deployment
+
+The production build runs `npm run generate` and `npm run build:cloud` with Node 24. The publish directory is `dist-cloud`. Netlify Functions forwards `/api/*` to Express. Each site has a separate managed PostgreSQL database. The function uses the platform-provided `NETLIFY_DB_URL` and canonical site URL, with demo sign-in disabled.
+
+Deploy a clean checkout with `netlify deploy --prod` after linking the correct site. Keep database changes in sync between Prisma and `netlify/database/migrations`. Check `/api/health` and `/api/config` after deployment. GitHub Pages builds the independent browser demo.
