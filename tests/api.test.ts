@@ -71,3 +71,21 @@ test("viewer denied and the final unit can only be allocated once", async () => 
     await db.product.delete({ where: { id: item.id } });
   }
 });
+test("monthly sales reconcile with the database and read-only users cannot manage employees", async () => {
+  const a = client();
+  await a
+    .post("/api/auth/login")
+    .send({ email: "olivia@example.test", password: process.env.DEMO_PASSWORD })
+    .expect(200);
+  await a.get("/api/staff").expect(403);
+  const { body } = await a
+    .get("/api/metrics?from=2001-01-01&to=2099-01-01")
+    .expect(200);
+  const result = await db.sale.aggregate({
+    _sum: { total: true },
+    where: { status: { not: "Cancelled" } },
+  });
+  expect(body.total).toBe(result._sum.total);
+  expect(body.series.length).toBeGreaterThan(0);
+  await a.get("/api/metrics?from=2025-12-12&to=2024-01-01").expect(400);
+});

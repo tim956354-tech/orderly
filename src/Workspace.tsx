@@ -51,6 +51,11 @@ const names: Record<Entity, string> = {
   staff: "employee",
   store: "store",
 };
+function compareCells(a: string | number, b: string | number) {
+  return typeof a === "number" && typeof b === "number"
+    ? a - b
+    : String(a).localeCompare(String(b), "en", { numeric: true });
+}
 function csv(table: (string | number)[][]) {
   const data = table
     .map((row) =>
@@ -198,11 +203,7 @@ export default function Workspace({ me }: { me: User }) {
       r.values.join(" ").toLowerCase().includes(query.toLowerCase()),
     )
     .sort(
-      (a, b) =>
-        (desc ? -1 : 1) *
-        String(a.values[sort]).localeCompare(String(b.values[sort]), "en", {
-          numeric: true,
-        }),
+      (a, b) => (desc ? -1 : 1) * compareCells(a.values[sort], b.values[sort]),
     );
   const index = Math.min(
     page,

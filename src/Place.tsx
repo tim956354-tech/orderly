@@ -22,6 +22,7 @@ export function Place({
   catalog: Catalog;
   close: () => void;
 }) {
+  const [error, report] = useState("");
   const [busy, set] = useState(false);
   return (
     <form
@@ -43,6 +44,8 @@ export function Place({
           await refresh();
           close();
           toast("Order saved");
+        } catch (err) {
+          report((err as Error).message);
         } finally {
           set(false);
         }
@@ -63,7 +66,7 @@ export function Place({
         <select aria-label="Product" name="product" required>
           {c.products.map((i) => (
             <option key={i.id} value={i.id} disabled={!i.stock}>
-              {i.name} · {i.stock} left
+              {i.name} · ${(i.price / 100).toFixed(2)} · {i.stock} left
             </option>
           ))}
         </select>
@@ -92,6 +95,7 @@ export function Place({
             ))}
         </select>
       </label>
+      <span role="alert">{error}</span>
       <button className="primary" disabled={busy}>
         Place order
       </button>
