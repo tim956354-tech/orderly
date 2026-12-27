@@ -160,16 +160,18 @@ export function Edit({
               <option>Manager</option>
             </select>
           </label>
-          <label>
-            Initial password
-            <input
-              type="password"
-              autoComplete="new-password"
-              name="password"
-              required
-              minLength={12}
-            />
-          </label>
+          {import.meta.env.MODE !== "pages" && (
+            <label>
+              Initial password
+              <input
+                type="password"
+                autoComplete="new-password"
+                name="password"
+                required
+                minLength={12}
+              />
+            </label>
+          )}
         </>
       )}
       <span role="alert">{error}</span>

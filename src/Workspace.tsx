@@ -222,7 +222,12 @@ export default function Workspace({ me }: { me: User }) {
       </a>
       <header>
         <strong>
-          <img width="32" height="32" src="/logo.svg" alt="" />
+          <img
+            width="32"
+            height="32"
+            src={import.meta.env.BASE_URL + "logo.svg"}
+            alt=""
+          />
           Orderly
         </strong>
         <nav>
@@ -241,9 +246,11 @@ export default function Workspace({ me }: { me: User }) {
           {shortages.length}
         </button>
         <span>{me.name}</span>
-        <button aria-label="Sign out" onClick={logout}>
-          <LogOut />
-        </button>
+        {import.meta.env.MODE !== "pages" && (
+          <button aria-label="Sign out" onClick={logout}>
+            <LogOut />
+          </button>
+        )}
       </header>
       <main id="content">
         <section className="heading">
@@ -522,9 +529,20 @@ export default function Workspace({ me }: { me: User }) {
               </p>
             ))}
             <strong>{money(selected.total)}</strong>
-            <a href={"/api/invoices/" + selected.id} download>
-              Download PDF invoice
-            </a>
+            {import.meta.env.MODE === "pages" ? (
+              <button
+                onClick={async () => {
+                  const { invoice } = await import("./demo/invoice");
+                  await invoice(selected.id);
+                }}
+              >
+                Download PDF invoice
+              </button>
+            ) : (
+              <a href={"/api/invoices/" + selected.id} download>
+                Download PDF invoice
+              </a>
+            )}
             <h3>History</h3>
             {selected.changes.map((i) => (
               <small key={i.id}>

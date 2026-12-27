@@ -2,6 +2,12 @@
 
 A staff console for a small shop, covering sales, inventory and fulfillment.
 
+[**Open the interactive demo →**](https://tim956354-tech.github.io/orderly/)
+
+The GitHub Pages edition runs in your browser using sample data and IndexedDB. Changes stay on this device. Use Reset to start over. Try placing an order and downloading its invoice. The demo does not create live employee accounts.
+
+Build this edition with `npm run build:pages`. The default build below uses the full Express API and PostgreSQL.
+
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-database-336791)
 
 ![Desktop session](docs/screenshots/1366.png)
