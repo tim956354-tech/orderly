@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: orderly
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DEMO
+        value: "false"
